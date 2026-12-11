@@ -66,53 +66,53 @@ app.get("/api/review-keywords", (request, response) => {
   const keywordsByRating = {
     1: [
       "high pricing",
-      "poor quality match",
+      "poor jewellery quality",
       "staff behaviour issues",
       "value for money concerns",
       "customer service gaps",
-      "limited collection",
+      "limited jewellery collection",
       "disappointing experience",
       "not recommended",
     ],
     2: [
       "below expectations",
-      "average product quality",
+      "average jewellery quality",
       "pricey relative to quality",
       "inattentive service",
       "needs improvement",
-      "mixed collection",
+      "mixed jewellery collection",
       "service inconsistency",
       "not fully satisfied",
     ],
     3: [
       "average overall experience",
-      "decent variety",
+      "decent jewellery variety",
       "okay but high pricing",
       "standard service",
       "mixed feedback",
-      "convenient location",
+      "convenient Bhayli location",
       "nothing outstanding",
       "middle-of-the-road",
     ],
     4: [
-      "good collection and variety",
+      "good jewellery collection and variety",
       "helpful staff",
       "positive overall visit",
       "minor pricing notes",
-      "convenient store",
+      "convenient Bhayli store",
       "recommended with small caveats",
       "solid local option",
       "pleasant shopping",
     ],
     5: [
-      "excellent variety",
-      "great collection",
+      "excellent jewellery variety",
+      "great jewellery collection",
       "friendly and helpful staff",
-      "good value and quality",
+      "good value and jewellery quality",
       "highly recommended",
-      "impressive product range",
+      "impressive jewellery range",
       "smooth billing experience",
-      "wonderful store visit",
+      "wonderful jewellery shopping experience",
     ],
   };
   const rating = Number(request.query.rating);
@@ -196,12 +196,13 @@ app.get("/api/reviews/:rating", async (request, response) => {
 });
 
 app.get("/", (_request, response) => {
+  response.set("Cache-Control", "no-store");
   response.sendFile(path.join(__dirname, "review-suggestions.html"));
 });
 
 app.listen(port, () => {
   console.log(
-    `Glamour Zone review page is running at http://localhost:${port}`,
+    `Ayansh Jewellers review page is running at http://localhost:${port}`,
   );
 });
 
